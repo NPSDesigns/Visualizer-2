@@ -1,0 +1,91 @@
+
+:root{
+  --bg:#000;
+  --fg:#fff;
+  --elev: rgba(255,255,255,0.06);
+  --accent: #00e5ff;
+  --radius:16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+  --md-ease: cubic-bezier(.2,.8,.2,1);
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+html,body,#app{height:100%; margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, sans-serif;}
+#app{position:relative; overflow:hidden;}
+
+#canvas{position:absolute; inset:0; width:100%; height:100%; display:block; background:#000;}
+
+#topbar{
+  position: absolute; top: env(safe-area-inset-top); left:0; right:0;
+  height:56px; display:flex; align-items:center; gap:.75rem; padding:0 1rem;
+  background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0));
+  backdrop-filter: blur(8px);
+  z-index: 30;
+}
+#topbar h1{font-size:16px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; margin:0;}
+.chip{
+  padding:.25rem .6rem; border-radius:999px; background:var(--elev);
+  font-size:12px; opacity:.9;
+}
+
+.fab-container{
+  position:absolute; bottom: max(16px, env(safe-area-inset-bottom)); right: max(16px, env(safe-area-inset-right));
+  display:flex; flex-direction:column; gap:12px; align-items:flex-end;
+  z-index: 40;
+}
+.fab{
+  width:56px; height:56px; border-radius:50%; border:none; outline:none; cursor:pointer;
+  background: radial-gradient(100% 100% at 50% 0%, #222 0%, #111 100%);
+  color:#fff; box-shadow: var(--shadow);
+  display:grid; place-items:center; transition: transform .12s var(--md-ease), background .2s var(--md-ease), opacity .2s;
+  min-width: 44px; min-height: 44px;
+}
+.fab.mini{ width:44px; height:44px; opacity:.9;}
+.fab:active{ transform: scale(.96); }
+.fab.on{ background: radial-gradient(100% 100% at 50% 0%, #2c2c2c 0%, #1a1a1a 100%), linear-gradient(135deg, #2a8 0%, #a2f 100%); }
+
+.material-icon{
+  font-family: "Material Symbols Outlined", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; 
+  font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+}
+.material-icon::before{ content: attr(class); display:none;}
+
+#snackbar{
+  position:absolute; left:50%; transform:translateX(-50%); bottom: calc(78px + env(safe-area-inset-bottom));
+  padding:.75rem 1rem; border-radius:999px; background:rgba(0,0,0,.7); backdrop-filter: blur(6px);
+  box-shadow: var(--shadow); opacity:0; pointer-events:none; transition: opacity .25s var(--md-ease), transform .25s var(--md-ease);
+  max-width: 90vw; text-align:center; font-size:14px;
+  z-index: 45;
+}
+
+#sheet{
+  position:absolute; inset:0; display:grid; place-items:end center; background: rgba(0,0,0,.4); backdrop-filter: blur(4px);
+  z-index: 50;
+}
+.sheet-card{
+  width:min(680px, 96vw); margin: max(12px, env(safe-area-inset-bottom));
+  padding: 1.25rem; border-radius: 18px; background: #0b0b0b; color:#fff; box-shadow: var(--shadow);
+  border:1px solid rgba(255,255,255,.06);
+}
+.sheet-card h2{margin-top:.25rem;}
+.sheet-card details{background:#090909; padding:.5rem .75rem; border-radius:12px; border:1px solid rgba(255,255,255,.05);}
+.md-btn{
+  margin-top: .75rem; padding:.8rem 1rem; border-radius: 14px; border:none; color:#111; cursor:pointer;
+  background: linear-gradient(135deg,#fff,#ddd);
+  min-width: 44px; min-height: 44px; touch-action: manipulation;
+}
+.sheet-actions{ display:flex; gap:.6rem; justify-content:flex-end; margin-top: .75rem; flex-wrap: wrap; }
+.md-btn.primary{ background: linear-gradient(135deg,#8cf,#4f9); color:#071018; font-weight:700; }
+
+.ripple{
+  position:absolute; border-radius:50%; pointer-events:none; mix-blend-mode: screen;
+  background: conic-gradient(from 0deg, #ff0040, #ff8a00, #ffe600, #00e676, #00e5ff, #2979ff, #d500f9, #ff0040);
+  filter: blur(10px) saturate(130%);
+  animation: ripple .7s ease-out forwards;
+}
+@keyframes ripple{
+  0%{opacity:.9; transform:translate(-50%,-50%) scale(0);}
+  100%{opacity:0; transform:translate(-50%,-50%) scale(2.8);}
+}
+
+body{overscroll-behavior:none; touch-action: manipulation;}

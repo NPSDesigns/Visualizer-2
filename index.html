@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rainbow Beat Visualizer</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="canvas"></canvas>
+
+    <header id="topbar" aria-hidden="true">
+      <h1>Rainbow Beat</h1>
+      <span class="chip" id="fpsChip" title="FPS">—</span>
+    </header>
+
+    <div class="fab-container">
+      <button id="micBtn" class="fab" aria-label="Enable microphone" title="Enable microphone">
+        <span class="material-icon">mic</span>
+      </button>
+      <button id="permBtn" class="fab mini" aria-label="Enable motion" title="Enable motion">
+        <span class="material-icon">screen_rotation</span>
+      </button>
+      <button id="infoBtn" class="fab mini" aria-label="Help" title="Help">
+        <span class="material-icon">help</span>
+      </button>
+    </div>
+
+    <div id="snackbar" role="status" aria-live="polite"></div>
+
+    <div id="sheet" hidden>
+      <div class="sheet-card">
+        <h2>Rainbow Beat</h2>
+        <p>Tap anywhere to switch visual modes. Tilt your phone to nudge the visuals with physics.</p>
+        <ul>
+          <li><b>Mic</b>: Press the mic button and allow microphone access.</li>
+          <li><b>Motion</b>: Press the rotation button to allow motion on iOS.</li>
+          <li><b>Fullscreen</b>: Add to Home Screen for the cleanest look.</li>
+        </ul>
+        <details>
+          <summary>Advanced</summary>
+          <p>Works with the Web Audio API + device motion. Designed for iPhone Safari/Chrome (WKWebView). If audio is clipped, lower input volume.</p>
+        </details>
+        <div class="sheet-actions">
+          <button id="startBtn" class="md-btn primary">Start</button>
+          <button id="closeSheet" class="md-btn">Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
